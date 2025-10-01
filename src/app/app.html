@@ -184,10 +184,16 @@
   <div>
     @for (item of items; track item.id) {
       <div>
-        <input type="checkbox" [checked]="item.status === 'complete'" />
-        <span
+        <input
+          type="checkbox"
+          [checked]="item.status === 'complete'"
+          (change)="item.status = item.status === 'complete' ? 'incomplete' : 'complete'"
+          [id]="item + '' + item.id"
+        />
+        <label
           [style.textDecoration]="item.status === 'complete' ? 'line-through' : ''"
-        >{{ item.name }}</span>
+          [for]="item + '' + item.id"
+        >{{ item.name }}</label>
         <button (click)="deleteItem(item.id)">X</button>
       </div>
     } @empty {
