@@ -182,11 +182,14 @@
 
 <main class="main">
   <div>
-    <p>{{ count }}</p>
-    <button (click)="updateCount()">Click me</button>
-
     @for (item of items; track item.id) {
-      <div>{{ item.name }}</div>
+      <div>
+        <input type="checkbox" [checked]="item.status === 'complete'" />
+        <span
+          [style.textDecoration]="item.status === 'complete' ? 'line-through' : ''"
+        >{{ item.name }}</span>
+        <button>X</button>
+      </div>
     } @empty {
       <p>No items found</p>
     }

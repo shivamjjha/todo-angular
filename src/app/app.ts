@@ -13,7 +13,7 @@ export class App {
   count = 0;
   editingItemText = ""
 
-  items = [
+  items: { id: number, name: string, status: "incomplete" | "complete" }[] = [
     {id: 1,name: 'Item 1', status: 'incomplete'},
     {id: 2,name: 'Item 2', status: 'complete'},
     {id: 3,name: 'Item 3', status: 'incomplete'},
