@@ -41,4 +41,8 @@ export class App {
     }
     (document.querySelector("#add-input") as HTMLElement)?.focus()
   }
+
+  deleteItem(id: number) {
+    this.items = this.items.filter(item => item.id !== id)
+  }
 }
