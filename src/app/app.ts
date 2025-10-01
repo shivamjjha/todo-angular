@@ -11,8 +11,32 @@ export class App {
   protected readonly title = signal('todo-angular');
 
   count = 0;
+  editingItemText = ""
+
+  items = [
+    {id: 1,name: 'Item 1', status: 'incomplete'},
+    {id: 2,name: 'Item 2', status: 'complete'},
+    {id: 3,name: 'Item 3', status: 'incomplete'},
+    {id: 4,name: 'Item 4', status: 'complete'},
+    {id: 5,name: 'Item 5', status: 'incomplete'}
+  ]
 
   updateCount() {
     this.count += 1;
+  }
+
+  setCurrentItemText(text: string) {
+    this.editingItemText = text
+  }
+
+  addItem() {
+    if (this.editingItemText) {
+      this.items.push({
+        id: this.items[this.items.length - 1].id + 1,
+        name: this.editingItemText,
+        status: "incomplete"
+      })
+      this.editingItemText = ""
+    }
   }
 }
