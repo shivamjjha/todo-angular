@@ -9,4 +9,10 @@ import { RouterOutlet } from '@angular/router';
 })
 export class App {
   protected readonly title = signal('todo-angular');
+
+  count = 0;
+
+  updateCount() {
+    this.count += 1;
+  }
 }
