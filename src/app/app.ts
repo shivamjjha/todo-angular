@@ -32,11 +32,13 @@ export class App {
   addItem() {
     if (this.editingItemText) {
       this.items.push({
-        id: this.items[this.items.length - 1].id + 1,
+        id: Date.now(),
         name: this.editingItemText,
         status: "incomplete"
       })
       this.editingItemText = ""
+
     }
+    (document.querySelector("#add-input") as HTMLElement)?.focus()
   }
 }
